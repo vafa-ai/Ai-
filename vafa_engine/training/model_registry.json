@@ -1,0 +1,62 @@
+[
+  {
+    "id": "vafa-micro-transformer-v1",
+    "name": "Vafa-Micro Transformer (Built-in)",
+    "license": "Apache-2.0 (Custom Project Weights)",
+    "parameters": "~32K (Pure-Python CPU Transformer)",
+    "vram_required_gb": 0,
+    "ram_required_gb": 0.1,
+    "quantization": "FP32 Pure Python",
+    "coding_quality": "Intent + Architecture Routing + Neuro-Symbolic Multi-Agent Synthesis",
+    "status": "active_local",
+    "notes": "Trained from scratch locally on 2 vCPU / 4GB RAM with zero external commercial API calls."
+  },
+  {
+    "id": "qwen2.5-coder-7b-instruct",
+    "name": "Qwen2.5-Coder-7B-Instruct",
+    "license": "Apache-2.0",
+    "parameters": "7.6B",
+    "vram_required_gb": 6,
+    "ram_required_gb": 16,
+    "quantization": "GGUF Q4_K_M / 4-bit AWQ",
+    "coding_quality": "Top-tier open-weight multilingual code synthesis (92+ languages)",
+    "status": "gpu_recommended",
+    "notes": "Primary recommended open-weight backbone for GPU deployment via llama.cpp or vLLM."
+  },
+  {
+    "id": "deepseek-coder-v2-lite",
+    "name": "DeepSeek-Coder-V2-Lite-Instruct",
+    "license": "DeepSeek Model License (Permissive Commercial)",
+    "parameters": "16B MoE (2.4B Active)",
+    "vram_required_gb": 10,
+    "ram_required_gb": 24,
+    "quantization": "GGUF Q4_K_M",
+    "coding_quality": "Strong repository-level reasoning and debugging",
+    "status": "available_adapter",
+    "notes": "MoE architecture provides fast token generation once loaded into 10GB+ VRAM."
+  },
+  {
+    "id": "starcoder2-7b",
+    "name": "StarCoder2-7B",
+    "license": "BigCode OpenRAIL-M",
+    "parameters": "7B",
+    "vram_required_gb": 6,
+    "ram_required_gb": 16,
+    "quantization": "GGUF Q4_K_M / Q8_0",
+    "coding_quality": "Clean fill-in-the-middle IDE completion across 600+ languages",
+    "status": "available_adapter",
+    "notes": "Ideal for inline IDE autocomplete and repository FIM tasks."
+  },
+  {
+    "id": "codegemma-7b-it",
+    "name": "CodeGemma-7B-it",
+    "license": "Gemma Terms of Use",
+    "parameters": "7B",
+    "vram_required_gb": 6,
+    "ram_required_gb": 16,
+    "quantization": "GGUF Q4_K_M",
+    "coding_quality": "Fast instruction-tuned code generation and unit test synthesis",
+    "status": "available_adapter",
+    "notes": "Strong Python/Kotlin/JS code synthesis; requires accepting Gemma license before download."
+  }
+]

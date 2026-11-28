@@ -1,0 +1,6 @@
+{
+  "name": "Vafa Code AI",
+  "description": "Autonomous AI Vibe Coding Platform powered by the independent Vafa AI Coding Engine with zero external commercial AI API dependency.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": []
+}
