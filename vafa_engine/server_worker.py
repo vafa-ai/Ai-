@@ -313,7 +313,7 @@ class VafaWorkerHandler(BaseHTTPRequestHandler):
         if path == "/build/full-platform":
             out_zip = ARTIFACTS_DIR / "vafa_code_ai_complete_platform.zip"
             out_zip.parent.mkdir(parents=True, exist_ok=True)
-            include_roots = ["vafa_engine", "android_app", "src", "server.ts", "package.json", "index.html", "tsconfig.json", "vite.config.ts", "README.md"]
+            include_roots = ["vafa_engine", "android_app", "src", "server.ts", "package.json", "index.html", "tsconfig.json", "vite.config.ts", "README.md", ".github", "Dockerfile.android"]
             with zipfile.ZipFile(out_zip, "w", zipfile.ZIP_DEFLATED) as zf:
                 for item in include_roots:
                     p = BASE_DIR / item

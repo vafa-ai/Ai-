@@ -1,9 +1,15 @@
 FROM eclipse-temurin:17-jdk-jammy
 
 ENV ANDROID_SDK_ROOT=/opt/android-sdk
-ENV PATH=$PATH:$ANDROID_SDK_ROOT/cmdline-tools/latest/bin:$ANDROID_SDK_ROOT/platform-tools
+ENV GRADLE_HOME=/opt/gradle/gradle-8.9
+ENV PATH=$PATH:$GRADLE_HOME/bin:$ANDROID_SDK_ROOT/cmdline-tools/latest/bin:$ANDROID_SDK_ROOT/platform-tools
 
-RUN apt-get update && apt-get install -y wget unzip gradle && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y wget unzip && rm -rf /var/lib/apt/lists/*
+RUN wget -q https://services.gradle.org/distributions/gradle-8.9-bin.zip -O /tmp/gradle.zip && \
+    mkdir -p /opt/gradle && \
+    unzip -q /tmp/gradle.zip -d /opt/gradle && \
+    rm /tmp/gradle.zip
+
 RUN mkdir -p $ANDROID_SDK_ROOT/cmdline-tools && \
     wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O /tmp/tools.zip && \
     unzip -q /tmp/tools.zip -d $ANDROID_SDK_ROOT/cmdline-tools && \
@@ -15,4 +21,4 @@ RUN yes | sdkmanager --licenses && \
 
 WORKDIR /workspace/android_app
 COPY android_app/ .
-RUN gradle assembleRelease
+RUN gradle assembleDebug assembleRelease --no-daemon
